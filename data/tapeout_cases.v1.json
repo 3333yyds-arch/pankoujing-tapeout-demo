@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "notice": "两组规则与报价全部为自造演示；只有 TapeOut 调用证据来自 X Layer 主网。电路不证明这些外部规则或报价真实。",
+  "cases": [
+    {
+      "case_id": "same-close-rule",
+      "title_zh": "同题：两边都是到期收盘",
+      "title_en": "Same rule: both settle at expiry close",
+      "left_platform": "Polymarket · 自造",
+      "right_platform": "Predict.fun · 自造",
+      "left_quote": "0.42",
+      "right_quote": "0.46",
+      "left_rule": {
+        "asset":"BTC/USD","threshold":"100000.00","operator":">","window_start":"2026-12-01T00:00:00Z","window_end":"2026-12-31T16:00:00Z","timezone":"UTC","settlement_source":"SIM-BRTI","sampling_mode":"close_at_expiry","sampling_method":"window_end_exact","void_policy":"missing_index_refund","tie_policy":"equal_is_no"
+      },
+      "right_rule": {
+        "asset":"BTC/USD","threshold":"100000.00","operator":">","window_start":"2026-12-01T00:00:00Z","window_end":"2026-12-31T16:00:00Z","timezone":"UTC","settlement_source":"SIM-BRTI","sampling_mode":"close_at_expiry","sampling_method":"window_end_exact","void_policy":"missing_index_refund","tie_policy":"equal_is_no"
+      }
+    },
+    {
+      "case_id": "close-vs-touch",
+      "title_zh": "不同题：到期收盘 vs 期间触及",
+      "title_en": "Different rule: expiry close vs touch during window",
+      "left_platform": "Polymarket · 自造",
+      "right_platform": "Predict.fun · 自造",
+      "left_quote": "0.38",
+      "right_quote": "0.51",
+      "left_rule": {
+        "asset":"BTC/USD","threshold":"100000.00","operator":">","window_start":"2026-12-01T00:00:00Z","window_end":"2026-12-31T16:00:00Z","timezone":"UTC","settlement_source":"SIM-BRTI","sampling_mode":"close_at_expiry","sampling_method":"window_end_exact","void_policy":"missing_index_refund","tie_policy":"equal_is_no"
+      },
+      "right_rule": {
+        "asset":"BTC/USD","threshold":"100000.00","operator":">","window_start":"2026-12-01T00:00:00Z","window_end":"2026-12-31T16:00:00Z","timezone":"UTC","settlement_source":"SIM-BRTI","sampling_mode":"touch_during_window","sampling_method":"any_tick_in_window","void_policy":"missing_index_refund","tie_policy":"equal_is_no"
+      }
+    }
+  ]
+}

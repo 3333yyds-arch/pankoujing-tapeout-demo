@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "reviewed_at": "2026-12-08T05:45:00+08:00",
+  "scope": "local_read_only_preview",
+  "sources": {
+    "polymarket": {
+      "status": "official_public_read_enabled",
+      "market_discovery": "https://gamma-api.polymarket.com/public-search",
+      "orderbook": "https://clob.polymarket.com/book",
+      "documentation": [
+        "https://docs.polymarket.com/api-reference/search/search-markets-events-and-profiles",
+        "https://docs.polymarket.com/api-reference/market-data/get-order-book"
+      ],
+      "authentication": "none_for_these_read_endpoints",
+      "public_redistribution_reviewed": false,
+      "note": "仅为本地只读预览启用；不代表已完成公网再分发授权审查。"
+    },
+    "predict_fun": {
+      "status": "server_key_read_only_enabled",
+      "production_requests_allowed": true,
+      "authentication": "server_side_x_api_key",
+      "public_redistribution_reviewed": false,
+      "note": "仅市场搜索与订单簿 GET；Key 不持久化到仓库或交付包。"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at": "2026-12-07T20:58:55.249Z",
+  "rpc_url": "https://rpc.xlayer.tech",
+  "network": {
+    "name": "X Layer mainnet",
+    "chain_id": 196,
+    "block_number": 77908098,
+    "block_tag": "0x4a4c882",
+    "block_hash": "0xf284fb818a6dcdd6738cf950b9544952b054ef626137855fc80d5cc42ce7ee59",
+    "block_timestamp": "2026-12-07T20:58:54.000Z"
+  },
+  "tapeout": {
+    "factory": "0x1f09daefa827f02cbb40967cc91b259763760761",
+    "factory_cpu_at_0": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+    "processor": "0x839bdD6fa7A66416A609A735e11DE5411B98574e",
+    "processor_name": "OnlyTestXLayer",
+    "circuit_id": 1,
+    "abi": "eval(uint256,bytes) view returns (bytes)",
+    "selector": "0x934d06ea",
+    "circuit_info": {"nIn":2,"nOut":1,"nState":0,"gateCount":4},
+    "netlist_sha256": "d3f8f3a8316a49023a82436e92607f77a51e7f1b96b614b3d71417372f3f6a9f",
+    "netlist_bytes": 28,
+    "processor_code_sha256": "2ea683e275cbe6e51928a9bdefe80b6ff6a6a6e8535436bbe7eea02ee18306ae",
+    "factory_code_sha256": "d5e534164f234bee90da236f5e4fd09d4333dfbecd0591d4f93af1ee1713dd31"
+  },
+  "verification": {
+    "scope": "sampling_mode_equality_only",
+    "encoding": {"close_at_expiry":0,"touch_during_window":1},
+    "truth_table": [
+      {"input":"0x00","output":"0x00","raw_return":"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"},
+      {"input":"0x01","output":"0x01","raw_return":"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010100000000000000000000000000000000000000000000000000000000000000"},
+      {"input":"0x02","output":"0x01","raw_return":"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010100000000000000000000000000000000000000000000000000000000000000"},
+      {"input":"0x03","output":"0x00","raw_return":"0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"}
+    ],
+    "xor_verified": true,
+    "interpretation": "XOR output 0 means sampling modes match; output 1 means they differ."
+  },
+  "safety": {
+    "read_only": true,
+    "methods": ["eth_chainId","eth_blockNumber","eth_getBlockByNumber","eth_getCode","eth_call"],
+    "transaction_sent": false,
+    "wallet_used": false,
+    "proof_id": null,
+    "proof_id_note": "eth_call is a read-only circuit execution and does not create a Proof ID."
+  },
+  "command": "$env:XLAYER_BLOCK_TAG='0x4a4c882'; node scripts/verify-tapeout.mjs",
+  "sources": [
+    "https://github.com/TapeOutProtocol/TAPs/blob/main/TAPs/TAP-02.md",
+    "https://web3.okx.com/xlayer/build-x-series"
+  ]
+}

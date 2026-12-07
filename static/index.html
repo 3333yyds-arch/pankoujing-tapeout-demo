@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="盘口镜 V0.3：TapeOut 局部规则核验与只读预测市场比价">
+  <title>盘口镜 V0.3</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="盘口镜首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>盘口镜</b><small>MARKET MIRROR · V0.3</small></span>
+      </a>
+      <div class="safety"><span></span>只读 · 不连接钱包 · 不交易</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CRYPTO BINARY MARKET COMPARISON</p>
+          <h1>先照规则，<br><em>再看价差。</em></h1>
+          <p class="lede">把两个市场放在同一面镜子里。只有规则相同、单位相容、报价新鲜且获准展示时，才计算 YES 卖一的观察价差。</p>
+        </div>
+        <aside class="hero-note">
+          <span>阅读方式</span>
+          <strong>价差不是利润</strong>
+          <p>显示值为最高卖一减最低卖一，未计手续费、汇率与滑点，也不保证该数量可同时成交。</p>
+        </aside>
+      </section>
+
+      <section class="control-panel" aria-label="数据模式与筛选">
+        <div class="mode-switch" role="tablist" aria-label="数据模式">
+          <button class="mode active" data-mode="simulation" role="tab" aria-selected="true"><span>模拟</span><small>自造验收数据</small></button>
+          <button class="mode" data-mode="live" role="tab" aria-selected="false" aria-disabled="true" disabled title="暂无完成授权并配置真实市场 ID 的数据源"><span>实时</span><small data-live-label>未获数据授权</small></button>
+        </div>
+        <div class="filters" aria-label="标的筛选">
+          <button class="filter active" data-asset="ALL">全部</button>
+          <button class="filter" data-asset="BTC">BTC</button>
+          <button class="filter" data-asset="ETH">ETH</button>
+          <button class="filter" data-asset="SOL">SOL</button>
+        </div>
+        <button id="refresh" class="refresh" type="button" aria-label="手动刷新"><span>↻</span> 刷新</button>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <div><span id="mode-dot" class="dot amber"></span><b id="mode-label">自造模拟</b><small id="auth-notice">不含生产行情</small></div>
+        <div class="timestamp">抓取 <time id="generated-at">—</time> · <span id="cache-state">—</span></div>
+      </section>
+
+      <section id="tapeout-section" class="tapeout-section" aria-labelledby="tapeout-title">
+        <div class="section-head tapeout-head">
+          <div><p class="eyebrow">TAPEOUT × X LAYER</p><h2 id="tapeout-title">链上只核一件事</h2></div>
+          <p>用真实 TapeOut XOR 电路判断两条规则的“结算取样模式”是否相同；其余字段由本地确定性规范化器逐项核对。</p>
+        </div>
+        <div class="scope-banner"><b>局部链上核验，不是全规则证明</b><span>电路不证明平台规则、结算指数或模拟报价真实。只读 eth_call 没有 Proof ID。</span></div>
+        <div id="tapeout-cases" class="tapeout-cases"></div>
+        <div id="tapeout-evidence" class="evidence-line"></div>
+      </section>
+
+      <section class="section-head">
+        <div><p class="eyebrow">CANDIDATE EVENTS</p><h2>按观察时间排列</h2></div>
+        <p>展开每组查看逐项规则、原始出处与拒绝比较的具体原因。</p>
+      </section>
+      <div id="market-list" class="market-list" aria-busy="true"></div>
+    </main>
+
+    <footer>
+      <div><b>盘口镜 V0.3</b><span>观察工具，不构成交易或投资建议。</span></div>
+      <p>无钱包 · 无下单 · 无返佣链接 · TapeOut 只读局部核验</p>
+    </footer>
+  </div>
+  <template id="skeleton"><article class="event skeleton"><div></div><div></div><div></div></article></template>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "notice": "全部为自造模拟行情；不是任何平台的生产数据。",
+  "quotes": [
+    {"platform":"polymarket","market_id":"sim-poly-btc-100k","yes_ask":"0.42","quantity":"120","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":2,"message":"自造模拟 asks 最优档"},
+    {"platform":"predict_fun","market_id":"sim-predict-btc-100k","yes_ask":"0.46","quantity":"80","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":3,"message":"Predict.fun 自造模拟 YES 卖一"},
+    {"platform":"polymarket","market_id":"sim-poly-eth-4k-a","yes_ask":"0.37","quantity":"55","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":4,"message":"自造模拟行情"},
+    {"platform":"predict_fun","market_id":"sim-predict-eth-4k-b","yes_ask":"0.41","quantity":"70","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":4,"message":"Predict.fun 自造模拟行情"},
+    {"platform":"polymarket","market_id":"sim-poly-sol-250","yes_ask":"0.28","quantity":"40","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":5,"message":"仅一家有自造模拟报价"},
+    {"platform":"polymarket","market_id":"sim-poly-btc-110k-stale","yes_ask":"0.31","quantity":"100","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":180,"message":"自造历史旧价"},
+    {"platform":"predict_fun","market_id":"sim-predict-btc-110k","yes_ask":"0.35","quantity":"90","currency":"USD","unit":"contract","status":"ok","market_state":"open","display_allowed":true,"age_seconds":4,"message":"Predict.fun 自造模拟新价"}
+  ]
+}

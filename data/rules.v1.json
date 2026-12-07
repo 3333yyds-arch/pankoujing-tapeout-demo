@@ -1,0 +1,55 @@
+{
+  "catalog_version": "1.0.0-synthetic",
+  "updated_at": "2026-12-08T00:00:00Z",
+  "notice": "全部为自造验收候选，不是平台真实市场，不得用于实时抓取。",
+  "groups": [
+    {
+      "group_id": "sim-btc-100k-close",
+      "asset": "BTC",
+      "title_zh": "BTC 是否在 12 月 31 日收盘高于 100,000 美元？",
+      "observation_end": "2026-12-31T16:00:00Z",
+      "rules_valid_until": "2027-01-07T00:00:00Z",
+      "comparison_note": "自造同题：Polymarket 与 Predict.fun 两家有效报价。",
+      "markets": [
+        {"platform":"polymarket","market_id":"sim-poly-btc-100k","title_zh":"BTC 年末收盘高于 100k","rule_source_url":"local://data/rules.v1.json#sim-btc-100k-close","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-1","rule_fingerprint":"BTC|>|100000|2026-12-31T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"BTC/USD","threshold":"100000 USD","operator":">","window":"2026-12-31 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点收盘值","cancellation_void_tie":"数据缺失作废；等于阈值为 NO"}},
+        {"platform":"predict_fun","market_id":"sim-predict-btc-100k","title_zh":"BTC 年末收盘高于 100k","rule_source_url":"local://data/rules.v1.json#sim-btc-100k-close","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-1","rule_fingerprint":"BTC|>|100000|2026-12-31T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"BTC/USD","threshold":"100000 USD","operator":">","window":"2026-12-31 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点收盘值","cancellation_void_tie":"数据缺失作废；等于阈值为 NO"}}
+      ]
+    },
+    {
+      "group_id": "sim-eth-rule-mismatch",
+      "asset": "ETH",
+      "title_zh": "ETH 年末是否高于 4,000 美元？（结算源不同）",
+      "observation_end": "2026-12-31T23:59:00Z",
+      "rules_valid_until": "2027-01-07T00:00:00Z",
+      "comparison_note": "一条按 SIM-INDEX-A 定点，另一条按 SIM-INDEX-B 定点；具体说明且不比较。",
+      "markets": [
+        {"platform":"polymarket","market_id":"sim-poly-eth-4k-a","title_zh":"ETH 年末高于 4k（指数 A）","rule_source_url":"local://data/rules.v1.json#sim-eth-rule-mismatch","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-2a","rule_fingerprint":"ETH|>|4000|2026-12-31T23:59Z|SIM-INDEX-A|close|void-refund","rule_details":{"underlying":"ETH/USD","threshold":"4000 USD","operator":">","window":"2026-12-31 23:59 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX-A","sampling":"定点收盘值","cancellation_void_tie":"数据缺失作废；等于为 NO"}},
+        {"platform":"predict_fun","market_id":"sim-predict-eth-4k-b","title_zh":"ETH 年末高于 4k（指数 B）","rule_source_url":"local://data/rules.v1.json#sim-eth-rule-mismatch","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-2b","rule_fingerprint":"ETH|>|4000|2026-12-31T23:59Z|SIM-INDEX-B|close|void-refund","rule_details":{"underlying":"ETH/USD","threshold":"4000 USD","operator":">","window":"2026-12-31 23:59 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX-B","sampling":"定点收盘值","cancellation_void_tie":"数据缺失作废；等于为 NO"}}
+      ]
+    },
+    {
+      "group_id": "sim-sol-one-source",
+      "asset": "SOL",
+      "title_zh": "SOL 是否在指定时点高于 250 美元？",
+      "observation_end": "2027-01-15T16:00:00Z",
+      "rules_valid_until": "2027-01-20T00:00:00Z",
+      "comparison_note": "只剩一家有效报价，不计算。",
+      "markets": [
+        {"platform":"polymarket","market_id":"sim-poly-sol-250","title_zh":"SOL 高于 250","rule_source_url":"local://data/rules.v1.json#sim-sol-one-source","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-3","rule_fingerprint":"SOL|>|250|2027-01-15T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"SOL/USD","threshold":"250 USD","operator":">","window":"2027-01-15 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点值","cancellation_void_tie":"数据缺失作废；等于为 NO"}},
+        {"platform":"predict_fun","market_id":"sim-predict-sol-250","title_zh":"SOL 高于 250","rule_source_url":"local://data/rules.v1.json#sim-sol-one-source","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-3","rule_fingerprint":"SOL|>|250|2027-01-15T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"SOL/USD","threshold":"250 USD","operator":">","window":"2027-01-15 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点值","cancellation_void_tie":"数据缺失作废；等于为 NO"}}
+      ]
+    },
+    {
+      "group_id": "sim-btc-stale",
+      "asset": "BTC",
+      "title_zh": "BTC 是否在 1 月 31 日高于 110,000 美元？",
+      "observation_end": "2027-01-31T16:00:00Z",
+      "rules_valid_until": "2027-02-07T00:00:00Z",
+      "comparison_note": "一条历史旧价与一条新价；旧价展示但不参与。",
+      "markets": [
+        {"platform":"polymarket","market_id":"sim-poly-btc-110k-stale","title_zh":"BTC 1 月末高于 110k","rule_source_url":"local://data/rules.v1.json#sim-btc-stale","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-4","rule_fingerprint":"BTC|>|110000|2027-01-31T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"BTC/USD","threshold":"110000 USD","operator":">","window":"2027-01-31 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点值","cancellation_void_tie":"数据缺失作废；等于为 NO"}},
+        {"platform":"predict_fun","market_id":"sim-predict-btc-110k","title_zh":"BTC 1 月末高于 110k","rule_source_url":"local://data/rules.v1.json#sim-btc-stale","source_kind":"synthetic","review_status":"synthetic_verified","reviewed_rule_version":"sim-4","rule_fingerprint":"BTC|>|110000|2027-01-31T16:00Z|SIM-INDEX|close|void-refund","rule_details":{"underlying":"BTC/USD","threshold":"110000 USD","operator":">","window":"2027-01-31 16:00 UTC 定点","timezone":"UTC","settlement_index":"SIM-INDEX","sampling":"定点值","cancellation_void_tie":"数据缺失作废；等于为 NO"}}
+      ]
+    }
+  ]
+}

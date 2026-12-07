@@ -67,7 +67,7 @@ npm run verify:tapeout
 
 ## 配置
 
-复制 `.env.example` 的变量到你的运行环境。示例不含密钥。当前版本不会自动读取 `.env` 文件，避免意外把本地秘密加载进错误进程；请通过系统环境变量显式注入。
+当前版本不会自动读取 `.env` 文件，避免意外把本地秘密加载进错误进程；如需 Predict.fun 实时数据，请只通过系统环境变量显式注入 `PREDICT_FUN_API_KEY`，不要把密钥写入仓库。
 
 Polymarket 官方公开市场搜索与订单簿在本地只读预览中默认启用。Predict.fun 只在服务端环境存在 `PREDICT_FUN_API_KEY` 时启用，并可用 `PREDICT_FUN_DATA_DISABLED=true` 显式关闭。
 
@@ -87,7 +87,6 @@ Polymarket 官方公开市场搜索与订单簿在本地只读预览中默认启
 - `scripts/verify-tapeout.mjs`：只读 RPC 复验脚本
 - `static/`：中文响应式界面
 - `tests/`：验收测试
-- `DEVELOPMENT.md`：完整任务书、设计决定与验证边界
 
 ## 数据边界
 
@@ -106,4 +105,4 @@ TapeOut/X Layer 对照来源：
 
 活动页当前列出的暂定截止时间是 2026-12-07 23:59 UTC，即北京时间 2026-12-08 07:59；最终时间以官方活动页为准。
 
-部署方法见 `DEPLOYMENT.md`，中英简介见 `PITCH_ZH_EN.md`，录屏流程见 `DEMO_SCRIPT_3MIN.md`。
+本仓库只提供本地复现材料，不包含公网部署配置或报名提交内容。
